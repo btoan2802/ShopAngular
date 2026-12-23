@@ -2,11 +2,12 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { LoginRequest, LoginResponse, RegisterRequest } from '../models/auth.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
     private readonly http = inject(HttpClient);
-    private readonly apiUrl = 'https://localhost:7241/api/User';
+    private readonly apiUrl = `${environment.apiBaseUrl}/User`;
     private readonly storageKey = 'auth';
 
     readonly currentUser = signal<LoginResponse | null>(this.loadFromStorage());
